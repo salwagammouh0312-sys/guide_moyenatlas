@@ -1,10 +1,16 @@
 <?php
 
 // 1. En-têtes de sécurité
+header_remove("X-Powered-By"); // ne pas afficher la version de PHP
+header("Content-Security-Policy: default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
 header("X-Content-Type-Options: nosniff");
 header("X-Frame-Options: SAMEORIGIN");
 header("Referrer-Policy: strict-origin-when-cross-origin");
 header("Permissions-Policy: camera=(), microphone=(), geolocation=()");
+// HSTS uniquement quand le site est servi en HTTPS
+if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
+    header("Strict-Transport-Security: max-age=31536000");
+}
 
 // 2. Numéro de téléphone du guide
 $telephone = "212673243682";
@@ -25,7 +31,6 @@ $whatsappHtml = htmlspecialchars(
 );
 
 ?>
-?>
 
 <!DOCTYPE html>
 <html lang="fr">
@@ -40,7 +45,9 @@ $whatsappHtml = htmlspecialchars(
 
     <link rel="stylesheet" href="style.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -63,7 +70,7 @@ $whatsappHtml = htmlspecialchars(
         <a href="#contact">Contact</a>
     </nav>
 
-    <a href="<?= $whatsappHtml ?>" class="nav-button" target="_blank">
+    <a href="<?= $whatsappHtml ?>" class="nav-button" target="_blank" rel="noopener noreferrer">
         Contactez-moi ↗
     </a>
 </header>
@@ -92,7 +99,7 @@ $whatsappHtml = htmlspecialchars(
 
         <div class="hero-buttons">
 
-            <a href="<?= $whatsappHtml ?>" class="button-primary" target="_blank">
+            <a href="<?= $whatsappHtml ?>" class="button-primary" target="_blank" rel="noopener noreferrer">
                 Organiser une randonnée ↗
             </a>
 
@@ -145,7 +152,7 @@ $whatsappHtml = htmlspecialchars(
                 paysages, contactez-moi pour préparer votre aventure.
             </p>
 
-            <a href="<?= $whatsappHtml ?>" class="text-link" target="_blank">
+            <a href="<?= $whatsappHtml ?>" class="text-link" target="_blank" rel="noopener noreferrer">
                 Faire connaissance avec Abdellah ↗
             </a>
 
@@ -192,7 +199,7 @@ $whatsappHtml = htmlspecialchars(
     <div class="destination-grid">
 
         <article class="destination-card">
-            <img src="assets/randonnee-1.jpeg" alt="Paysage du Moyen Atlas">
+            <img src="assets/randonnee-1.jpeg" alt="Paysage du Moyen Atlas" loading="lazy" decoding="async">
 
             <div class="destination-info">
                 <span>01 — MONTAGNES</span>
@@ -203,7 +210,7 @@ $whatsappHtml = htmlspecialchars(
 
 
         <article class="destination-card">
-            <img src="assets/randonnee-3.jpeg" alt="Cascade au Maroc">
+            <img src="assets/randonnee-3.jpeg" alt="Cascade au Maroc" loading="lazy" decoding="async">
 
             <div class="destination-info">
                 <span>02 — CASCADES</span>
@@ -223,7 +230,7 @@ $whatsappHtml = htmlspecialchars(
                     Contactez Abdellah pour en discuter.
                 </p>
 
-                <a href="<?= $whatsappHtml ?>" target="_blank">
+                <a href="<?= $whatsappHtml ?>" target="_blank" rel="noopener noreferrer">
                     Proposer une destination ↗
                 </a>
             </div>
@@ -254,23 +261,23 @@ $whatsappHtml = htmlspecialchars(
 
     <div class="gallery-grid">
 
-        <img src="assets/randonnee-1.jpeg" alt="Randonnée dans le Moyen Atlas">
+        <img src="assets/randonnee-1.jpeg" alt="Randonnée dans le Moyen Atlas" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-2.jpeg" alt="Vue sur un lac">
+        <img src="assets/randonnee-2.jpeg" alt="Vue sur un lac" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-3.jpeg" alt="Cascade">
+        <img src="assets/randonnee-3.jpeg" alt="Cascade" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-4.jpeg" alt="Découverte d'une cascade">
+        <img src="assets/randonnee-4.jpeg" alt="Découverte d'une cascade" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-5.jpeg" alt="Randonnée près de l'eau">
+        <img src="assets/randonnee-5.jpeg" alt="Randonnée près de l'eau" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-6.jpeg" alt="Paysage naturel">
+        <img src="assets/randonnee-6.jpeg" alt="Paysage naturel" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-7.jpeg" alt="Balade à cheval">
+        <img src="assets/randonnee-7.jpeg" alt="Balade à cheval" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-8.jpeg" alt="Panorama du Moyen Atlas">
+        <img src="assets/randonnee-8.jpeg" alt="Panorama du Moyen Atlas" loading="lazy" decoding="async">
 
-        <img src="assets/randonnee-9.jpeg" alt="Promenade en pleine nature">
+        <img src="assets/randonnee-9.jpeg" alt="Promenade en pleine nature" loading="lazy" decoding="async">
 
     </div>
 
@@ -294,7 +301,7 @@ $whatsappHtml = htmlspecialchars(
         contactez directement Abdellah.
     </p>
 
-    <a href="<?= $whatsappHtml ?>" class="whatsapp-button" target="_blank">
+    <a href="<?= $whatsappHtml ?>" class="whatsapp-button" target="_blank" rel="noopener noreferrer">
 
         <span>☏</span>
 
@@ -305,7 +312,7 @@ $whatsappHtml = htmlspecialchars(
     <div class="phone">
         Ou appelez directement :
 
-        <a href="tel:+212673243682">
+        <a href="tel:+<?= $telephone ?>">
             +212 673-243682
         </a>
     </div>
@@ -333,7 +340,7 @@ $whatsappHtml = htmlspecialchars(
 
 <a href="<?= $whatsappHtml ?>"
    class="floating-whatsapp"
-   target="_blank"
+   target="_blank" rel="noopener noreferrer"
    aria-label="Contacter Abdellah sur WhatsApp">
 
     ☏

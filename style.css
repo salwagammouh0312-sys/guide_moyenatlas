@@ -644,3 +644,62 @@ footer a {
     }
 
 }
+
+/* =========================================================
+   ACCESSIBILITÉ (WCAG 2.1 AA) : à coller à la FIN de style.css
+   Contraste du texte >= 4,5:1, taille minimale lisible, focus clavier
+   ========================================================= */
+
+/* Contrastes (les anciennes couleurs étaient entre 3,2:1 et 4,4:1) */
+.description { color: #656f67; }
+
+.logo small,
+.features span,
+.section-description,
+.small-note,
+.contact > p,
+.phone,
+footer p,
+footer a,
+.footer-logo small { color: #626862; }
+
+.section-label { color: #806040; }
+
+nav a:hover { color: #8f643c; }
+
+/* Bouton WhatsApp flottant : blanc sur #20b96b = 2,6:1 -> 5,0:1 */
+.floating-whatsapp { background: #15803d; }
+.floating-whatsapp:hover { background: #116632; }
+
+/* Taille minimale du texte (il y avait du 8, 9 et 10px) */
+.logo small,
+.footer-logo small,
+.destination-info span,
+.hero-bottom,
+.eyebrow,
+.section-label { font-size: 11px; }
+
+.features span,
+.small-note,
+.phone,
+.nav-button,
+.button-primary,
+.button-secondary,
+.text-link,
+.destination-info p,
+.other-content p,
+.other-content a,
+footer p,
+footer a { font-size: 12px; }
+
+/* Focus clavier visible (navigation au clavier) */
+a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Respecter le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
